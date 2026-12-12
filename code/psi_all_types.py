@@ -1,4 +1,4 @@
-﻿"""psi(n) = <v0, V^n v0> for all known pairs with exponent 2, of every type (13 December 2026).
+"""psi(n) = <v0, V^n v0> for all known pairs with exponent 2, of every type (12 December 2026).
 1 + sum psi(n) x^n = S_2(x) / ((1 - x) S_1(x)).  Type A: mass c > 1/2, B: c = 1/2, C: c < 1/2.
 Counts the pairs with psi(n) <= 0 for all 1 <= n <= NMAX ("unsigned")."""
 import json, sys, collections

@@ -1,4 +1,4 @@
-"""Exhaustive test of the unsigned theorem for small q (13 December 2026).
+"""Exhaustive test of the unsigned theorem for small q (12 December 2026).
 
 For every q <= QMAX and every even function w : Z/q -> {0,..,WMAX}, w(0) = 0, sum >= 3,
 with  sum_a w(a) cos(2 pi k a / q) <= 2  for all k != 0, compute the root tau > 1 of

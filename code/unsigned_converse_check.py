@@ -1,4 +1,4 @@
-"""Check of Proposition S1 (converse of Theorem 13 of paper 5), 13 December 2026.
+"""Check of Proposition S1 (converse of Theorem 13 of paper 5), 12 December 2026.
 
 For a circulant polynomial Psi = 1 + sum psi(i) z^i + z^q with the positivity property put
     Q(z) = z^q - 2 z^(q-1) + 1 - (1 - z) * sum_{i=1}^{q-1} psi(i) z^(i-1).

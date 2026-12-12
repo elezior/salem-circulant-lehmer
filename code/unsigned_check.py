@@ -1,4 +1,4 @@
-"""Checks for the unsigned circulant case (13 December 2026).
+"""Checks for the unsigned circulant case (12 December 2026).
 
 Data: out/circulant_view.json (440 polynomials of the known pairs) and
 out/circulant_check2.json (the 393 polynomials with at most eight terms).

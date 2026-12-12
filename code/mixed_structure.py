@@ -1,4 +1,4 @@
-"""Structure of the mixed-sign circulant polynomials (13 December 2026, exploration).
+"""Structure of the mixed-sign circulant polynomials (12 December 2026, exploration).
 
 Lattice: Z^q with circulant form B(e_x, e_y) = psi(x - y), modulo its radical.  Elements are
 kept as pairs (primal, dual) with dual = G * primal, which is injective modulo the radical.

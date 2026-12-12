@@ -1,4 +1,4 @@
-"""Tables for the proof of the unsigned theorem (13 December 2026). Exact arithmetic only.
+"""Tables for the proof of the unsigned theorem (12 December 2026). Exact arithmetic only.
 
 phi_w(N, delta, k1, k2) > 0  means: a vertex outside an N-set X of internal weighted
 degree <= delta cannot have weight moments (k1, k2) towards X  (local lemma).

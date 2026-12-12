@@ -1,4 +1,4 @@
-﻿"""Type B (mass 1/2 at 1), unsigned pairs: checks for the notes 5.37 H (13 December 2026).
+"""Type B (mass 1/2 at 1), unsigned pairs: checks for the notes 5.37 H (12 December 2026).
 psi(n) from out/psi_all_types.json is recomputed here to 400 terms.
  (1) the Gram matrix (psi(i-j)), 0 <= i,j <= L, is positive semidefinite on the vectors of sum 0;
  (2) budget: sum_{n>=1} w(n) tau^-n = 1;

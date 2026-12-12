@@ -1,6 +1,6 @@
 # Circulant polynomials without positive coefficients and Lehmer's number
 
-Preprint of 13 December 2026, **not refereed**. Paper: https://doi.org/10.5281/zenodo.25125829 . This repository: https://github.com/elezior/salem-circulant-lehmer .
+Preprint of 12 December 2026, **not refereed**. Paper: https://doi.org/10.5281/zenodo.25125829 . This repository: https://github.com/elezior/salem-circulant-lehmer .
 
 Author: Timothy Alec Salem (independent researcher). Written with the assistance of an AI system (Claude,
 Anthropic), under the author's direction.
@@ -40,7 +40,7 @@ This answers, for polynomials without positive coefficient, Question 19 of the p
 from the earlier repositories; `code/out/` holds the input data (pairs and polynomials from the earlier
 preprints) and the files written by the programs.
 
-- `logs/`: the outputs of a complete run of all programs in this folder (13 December 2026); all checks
+- `logs/`: the outputs of a complete run of all programs in this folder (12 December 2026); all checks
   passed, all `stderr_*.txt` files are empty.
 
 ## Lean
