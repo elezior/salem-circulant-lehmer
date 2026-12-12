@@ -1,0 +1,478 @@
+\documentclass[11pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{amssymb,amsmath,amsthm}
+\usepackage[a4paper,margin=27mm]{geometry}
+\usepackage[colorlinks=true,linkcolor=black,citecolor=black,urlcolor=black]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\T}{\mathbb{T}}
+\newcommand{\PP}{\mathcal{P}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\lam}{\lambda_L}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\thisdoi}{doi:10.5281/zenodo.25125829}
+
+\title[Circulant polynomials without positive coefficients]{Circulant polynomials without positive
+coefficients\\ and Lehmer's number}
+\author{Timothy Alec Salem}
+\address{Independent researcher}
+\date{13 December 2026}
+\subjclass[2020]{11R06, 11H06, 11C08, 20F55}
+\keywords{Salem numbers, Pisot numbers, Salem's construction, Lehmer's problem, circulant matrices, Coxeter
+groups}
+\dedicatory{To the memory of my great-grandfather Rapha\"el Salem (1898--1963)}
+
+\begin{document}
+
+\begin{abstract}
+Let $q\ge2$ and let $w$ be an even function on $\Z/q$ with values in the non-negative integers, $w(0)=0$,
+$\sum_aw(a)\ge3$, such that $\sum_aw(a)\cos(2\pi ka/q)\le2$ for all $k\not\equiv0$. We prove that the unique root
+$\tau>1$ of $\Psi(z)=z^q+1-\sum_{0<a<q}w(a)z^a$ is at least Lehmer's number $1.17628\ldots$, whatever the number
+of terms and the size of the coefficients. In an earlier preprint this was proved for coefficients $0,1$ and at
+most eight terms, by an enumeration, and asked in general. The present proof has no enumeration: a count of
+triangles shows that such a function has density about $\frac14$ at least; a small root $\tau$ forces a long
+interval near $0$ where $w$ vanishes; and the signature of the associated quadratic form shows that next to
+such an interval $w$ is sparse everywhere. This gives $\tau>1.015$; the interval from $1.015$ to Lehmer's number
+is covered by a previous computation, because every such $\Psi$ comes from Salem's construction with
+exponent~$2$, which we also prove. The same argument, without the count of triangles, settles the analogous
+family in the borderline case of Salem's construction. Together the two results cover $341$ of the $576$ known
+pairs with exponent $2$ and Salem number at most $1.3$.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+A \emph{Salem number} is a real algebraic integer $\tau>1$ whose other conjugates lie in the closed unit disc,
+at least one of them on the unit circle $\T$. Lehmer's number $\lam=1.17628\ldots$, a root of
+$L(z)=z^{10}+z^9-z^7-z^6-z^5-z^4-z^3+z+1$, is the smallest one known \cite{Lehmer}. Let $P$ be the minimal
+polynomial of a Pisot number, of degree $k$, with $P^*(z)=z^kP(1/z)\ne P$, let $\eps=\operatorname{sgn}P(0)$ and
+$S_m=z^mP+\eps P^*$. Salem's construction \cite{Salem45} takes the root $\tau>1$ of $S_m$ when there is one; we
+then say that the pair $(P,m)$ \emph{produces} $\tau$. In \cite{SalemExp3} it is proved that an exponent $m\ge3$
+never produces a Salem number below $\lam$, and that the exponent $2$ produces none in the interval
+$[203/200,\,9/8)$ and exactly $41$ Salem numbers in $[9/8,\,13/10]$, the smallest being $\lam$. The exponent $2$
+below $203/200=1.015$ is open. This note settles it for two families of pairs.
+
+\subsection*{Circulant polynomials} Let $q\ge2$ and let $\psi(i)$, $0<i<q$, be integers with
+$\psi(q-i)=\psi(i)$. We say that
+\[
+\Psi(z)=1+\sum_{0<i<q}\psi(i)z^i+z^q
+\]
+has the \emph{positivity property} if $\Psi(\omega)\ge0$ for every $q$-th root of unity $\omega\ne1$ and
+$\Psi(1)<0$. Then $\Psi$ has exactly one root $\tau$ outside the closed unit disc, and $\Psi$ is the minimal
+polynomial of $\tau$ (a Salem number or a reciprocal quadratic unit) times a product of cyclotomic polynomials
+\cite[Lemma~15]{SalemLattices}. In \cite{SalemLattices} it is shown that a pair $(P,m)$, $m\ge2$, whose function
+$F_{P,m}$ has mass larger than $\frac12$ at the point $1$ (this is the case for $440$ of the $576$ pairs $(P,2)$
+with $\tau\le1.3$) gives such a polynomial, with root $\tau$; that if $\Psi=z^q+1-\sum_{a\in A}z^a$ has the
+positivity property and $3\le|A|\le8$ then $\tau\ge\lam$; and the question was asked whether this holds for all
+$\Psi$ with the positivity property \cite[Question~19]{SalemLattices}.
+
+\begin{theorem}\label{thm:main}
+Let $\Psi$ have the positivity property and suppose that $\psi(i)\le0$ for all $0<i<q$. Then its root $\tau>1$
+satisfies $\tau>203/200$, and in fact $\tau\ge\lam$.
+\end{theorem}
+
+So the answer to the question is yes when no coefficient is positive. In terms of $w=-\psi\ge0$ the positivity
+property reads $\sum_aw(a)\cos(2\pi ka/q)\le2$ for $k\not\equiv0$ and $\sum_aw(a)\ge3$. The inequality
+$\tau>203/200$ is proved here; $\tau\ge\lam$ then follows from \cite{SalemExp3} and from the following converse of
+\cite[Theorem~13]{SalemLattices}, valid for all signs.
+
+\begin{proposition}\label{prop:converse}
+Let $\Psi$ have the positivity property, and put
+\[
+Q(z)=z^q-2z^{q-1}+1-(1-z)\sum_{i=1}^{q-1}\psi(i)z^{i-1}.
+\]
+Then $Q=z^{m-2}\,C\,P$, where $m\ge2$, $C=\gcd(Q,Q^*)$ and $P$ is the minimal polynomial of a Pisot number; the
+pair $(P,m)$ produces the root $\tau>1$ of $\Psi$, one has $\eps=-1$ and $(z-1)S_{m-1}\Psi=S_m\,(z^q-1)$, and the
+mass of $F_{P,m}$ at $1$ is $\frac12+q/(2|\Psi(1)|)$. Moreover $m=2$ if and only if $\psi(1)\ne1$.
+\end{proposition}
+
+The second family is the borderline case. For a pair $(P,2)$ producing $\tau$ let $U$, $v_0$, $V=s_0U$ be as in
+\cite{SalemLattices} (recalled in Section~\ref{sec:B}) and $\psi(n)=\ip{v_0}{V^nv_0}$ for $n\in\Z$; these are
+the integers defined by
+\begin{equation}\label{eq:psiseries}
+1+\sum_{n\ge1}\psi(n)x^n=\frac{S_2(x)}{(1-x)\,S_1(x)} .
+\end{equation}
+When the mass at $1$ is larger than $\frac12$ the sequence is periodic and gives the polynomial $\Psi$ above.
+
+\begin{theorem}\label{thm:B}
+Let $(P,2)$ produce $\tau$, suppose that the mass of $F_{P,2}$ at $1$ is equal to $\frac12$ and that $\psi(n)\le0$
+for all $n\ge1$. Then $\tau>203/200$, hence $\tau\ge\lam$.
+\end{theorem}
+
+\begin{corollary}\label{cor:pairs}
+Let $(P,2)$ produce $\tau$, with mass at least $\frac12$ at $1$. If no coefficient of the series
+\eqref{eq:psiseries} of index $n\ge1$ is positive, except those of index divisible by the period when the mass
+is larger than $\frac12$, then $\tau\ge\lam$.
+\end{corollary}
+
+Among the $576$ pairs $(P,2)$ with $\tau\le1.3$ of \cite{SalemExp3}, the corollary applies to $275$ of the $440$
+pairs with mass larger than $\frac12$ and to $66$ of the $126$ pairs with mass $\frac12$; for these $341$ pairs
+it only confirms a known value, but it applies to all pairs of the same shape, of any degree. It does not apply
+to the pairs with a positive coefficient ($165$ and $60$) nor to the $10$ pairs with mass less than $\frac12$;
+see Section~\ref{sec:remarks}. Of the $41$ Salem numbers, $39$ are produced by at least one pair to which the
+corollary applies.
+
+\subsection*{Method} Write $D_1=\sum w(a)$, $D_2=\sum w(a)^2$, $l=\log\tau$. Three facts are combined.
+(1) The equation $\Psi(\tau)=0$ gives $2\cosh(ql/2)\ge D_1$ and the identity
+$\sum_{0<a<q}w(a)\tau^{-a}=1+\tau^{-q}$; so if $\tau$ is close to $1$, then $q$ is large and $w$ vanishes on a
+long interval after $0$, with at most one exception. (2) The numbers $\lambda_k=\sum_aw(a)\cos(2\pi ka/q)$ are
+the eigenvalues of a weighted circulant graph; they are at most $2$ except $\lambda_0=D_1$, and
+$\sum\lambda_k^3\ge0$ because the weights are non-negative. This gives $q\le4D_2+10+36/(D_2-4)$: the graph is
+dense. (3) The quadratic form $2\sum f(x)^2-\sum f(x)f(y)w(x-y)$ is non-negative on the functions of sum $0$.
+If $N$ consecutive residues are pairwise non-adjacent, this forces every other residue to have either very few
+or almost all of them as neighbours; moving a window of length $N$ one step at a time, the first alternative
+persists, so the graph is sparse. For $\tau\le1.015$ facts (1) and (3) contradict (2). All the constants are
+explicit and are verified by short programs in exact arithmetic (Section~\ref{sec:verification}).
+
+In the language of \cite{SalemLattices}, the vectors $\alpha_x$ ($x\in\Z/q$) with
+$\ip{\alpha_x}{\alpha_y}=\psi(x-y)$ are, under the hypothesis of Theorem~\ref{thm:main}, simple roots of a
+Coxeter group with a circulant diagram, $V$ is the rotation of the diagram and $\tau$ is the spectral radius of
+the twisted Coxeter element $U=s_{\alpha_0}V$. McMullen proved that the spectral radius of an element of a
+Coxeter group is $1$ or at least $\lam$ \cite{McMullen}; applied to $U^q$ this gives only $\tau^q\ge\lam$, and
+fact (1) is his lower bound for Coxeter elements in this case. Theorem~\ref{thm:main} is a statement of the same
+kind for a twist of arbitrarily large order. The graphs all of whose eigenvalues but the largest lie in
+$[-2,2]$ are the Salem graphs of McKee and Smyth \cite{MS05}; here the other eigenvalues are only bounded above
+by $2$, the graph is a weighted circulant, and $\tau$ is not the number which \cite{MS05} attaches to the graph
+but the spectral radius of $U$. I searched the literature, the preprint servers and public code repositories
+and did not find Theorem~\ref{thm:main}, Theorem~\ref{thm:B} or Proposition~\ref{prop:converse}.
+
+This is a preprint and has not been refereed.
+
+\section{Three inequalities}\label{sec:three}
+
+Throughout Sections \ref{sec:three} to \ref{sec:proof}, $q\ge2$ and $w:\Z/q\to\Z_{\ge0}$ satisfies $w(0)=0$,
+$w(-a)=w(a)$,
+\begin{equation}\label{eq:pos}
+\lambda_k:=\sum_aw(a)\cos(2\pi ka/q)\le2\quad(k\not\equiv0),\qquad D_1:=\lambda_0=\sum_aw(a)\ge3 .
+\end{equation}
+Put $D_2=\sum_aw(a)^2$ and $N_0=D_1-2$, so that $\Psi(z)=z^q+1-\sum_{0<a<q}w(a)z^a$ has $\Psi(\omega^k)=2-\lambda_k$
+for $\omega=e^{2\pi i/q}$ and $\Psi(1)=-N_0$. Let $\tau>1$ be the root of $\Psi$ and $l=\log\tau$. For a real
+function $f$ on $\Z/q$ put
+\[
+\mathcal Q(f)=2\sum_xf(x)^2-\sum_{x,y}f(x)f(y)\,w(x-y)=\frac1q\sum_k(2-\lambda_k)\,|\hat f(k)|^2,
+\qquad \hat f(k)=\sum_xf(x)\omega^{kx}.
+\]
+By \eqref{eq:pos},
+\begin{equation}\label{eq:Qpos}
+\mathcal Q(f)\ge0\quad\text{whenever}\quad\sum_xf(x)=0 .
+\end{equation}
+
+\begin{lemma}\label{lem:cosh}
+\emph{(a)} $\displaystyle\sum_{0<a<q}w(a)\,\tau^{-a}=1+\tau^{-q}$.\quad
+\emph{(b)} $2\cosh(ql/2)\ge D_1$; hence $ql\ge2\operatorname{arccosh}(D_1/2)$ and
+$\tau^{-q}\le\bigl(D_1/2+\sqrt{D_1^2/4-1}\bigr)^{-2}$.
+\end{lemma}
+\begin{proof}
+(a) Divide $\Psi(\tau)=0$ by $\tau^q$ and use $w(q-a)=w(a)$. (b) Divide by $\tau^{q/2}$ and group $a$ with $q-a$:
+$2\cosh(ql/2)=\sum_aw(a)\cosh((q/2-a)l)\ge D_1$.
+\end{proof}
+
+\begin{lemma}\label{lem:triangles}
+Let $T=\sum_{a+b+c=0}w(a)w(b)w(c)\ge0$. Then
+\[
+q\,D_2(D_2-4)+(2q+N_0)\,T\le2N_0(N_0+2)^2+2N_0(N_0+3)D_2 .
+\]
+In particular, if $D_2\ge5$ then $q\le4D_2+10+36/(D_2-4)$.
+\end{lemma}
+\begin{proof}
+We have $\sum_k\lambda_k=q\,w(0)=0$, $\sum_k\lambda_k^2=qD_2$ and $\sum_k\lambda_k^3=qT$. Put
+$\mu_k=2-\lambda_k\ge0$ for $k\not\equiv0$. Then
+\begin{gather*}
+M_1:=\sum_{k\ne0}\mu_k=2q+N_0,\qquad M_2:=\sum_{k\ne0}\mu_k^2=q(D_2+4)-N_0^2,\\
+M_3:=\sum_{k\ne0}\mu_k^3=q(6D_2+8)+N_0^3-qT .
+\end{gather*}
+By the Cauchy--Schwarz inequality $M_2^2\le M_1M_3$. Expanding, the terms $N_0^4$ cancel and a division by $q$
+gives the inequality. For the last statement drop $T$ and use $N_0+2=D_1\le D_2$ (the weights are integers):
+the right-hand side is at most $2D_2(D_2-2)(2D_2+1)$, and
+$2(D_2-2)(2D_2+1)=(D_2-4)(4D_2+10)+36$.
+\end{proof}
+
+When $D_2\le4$ the weights are $0,1$ and $D_1\in\{3,4\}$; then $q\le12$, respectively $q\le25$, by
+\cite[Lemma~16]{SalemLattices}.
+
+\begin{lemma}[local lemma]\label{lem:local}
+Let $X\subset\Z/q$ have $N$ elements and let $\delta\ge\sum_{y'\in X}w(y-y')$ for every $y\in X$. Let
+$x\notin X$, $k_1=\sum_{y\in X}w(x-y)$ and $k_2=\sum_{y\in X}w(x-y)^2$, and suppose $k_1\ge1$ and
+$2N+2+k_1>\delta$. Then $\Phi_{N,\delta}(k_1,k_2)\le0$, where
+\[
+\Phi_{N,\delta}(k_1,k_2)=\bigl[2Nk_1+Nk_2+k_1^2+(2-\delta)k_1\bigr]^2-4N(N+1+k_1)\,(k_1^2+k_2+k_1k_2).
+\]
+\end{lemma}
+\begin{proof}
+Let $n(y)=w(x-y)$ for $y\in X$, let $\beta\ge0$ and $g=n-\beta\mathbf 1_X$, a function on $X$, and let $f$ be
+equal to $g$ on $X$, to $-\sum_yg(y)$ at $x$ and to $0$ elsewhere. By \eqref{eq:Qpos}, $\mathcal Q(f)\ge0$. Now
+\[
+\tfrac12\mathcal Q(f)=\Bigl(\sum g\Bigr)^2+\sum g^2-\tfrac12\sum_{y,y'\in X}g(y)g(y')w(y-y')
++\Bigl(\sum g\Bigr)\sum_{y}n(y)g(y),
+\]
+and $-\frac12\sum g(y)g(y')w(y-y')\le\beta\sum_{y,y'}n(y)w(y-y')\le\beta\delta k_1$, the two terms left out
+being $\le0$. With $\sum g=k_1-\beta N$, $\sum g^2=k_2-2\beta k_1+\beta^2N$ and $\sum ng=k_2-\beta k_1$ we get,
+for all $\beta\ge0$,
+\[
+0\le(k_1^2+k_2+k_1k_2)-\beta\bigl[2Nk_1+Nk_2+k_1^2+(2-\delta)k_1\bigr]+\beta^2N(N+1+k_1).
+\]
+The coefficient of $\beta$ is negative, so the discriminant of this quadratic polynomial is $\le0$.
+\end{proof}
+
+For weights $0,1$ and $\delta=0$ the lemma says $k(N-k)\le4(N+k+1)$ for the number $k$ of neighbours of $x$ in an
+independent set of $N$ vertices: $k$ is small or close to $N$. In the lattice of \cite{SalemLattices} the reason
+is that $N$ pairwise orthogonal roots span a positive definite space, the component of another root orthogonal
+to it has norm $2-k_2/2$, and a space with only one negative direction leaves little room for vectors of
+negative norm. One checks
+\begin{equation}\label{eq:Phi}
+\Phi_{N,\delta}(k_1,k_2)=N^2k_2(k_2-4)-N\bigl[2k_1^2k_2+4k_1k_2+4k_2-4k_1^2+2\delta k_1(2k_1+k_2)\bigr]
++k_1^2(k_1+2-\delta)^2 .
+\end{equation}
+
+\section{Sliding windows}\label{sec:windows}
+
+Let $2N\le q$ and $X=\{0,1,\dots,N-1\}$. For $N\le x\le q-1$ the numbers $w(x-y)$, $y\in X$, are the values of
+$w$ on the \emph{window} $[x-N+1,\,x]$; let $(k_1(x),k_2(x))$ be their first and second moments. Passing from
+$x$ to $x+1$, one value leaves the window and one value $m=w(x+1)$ enters. We call \emph{escape state for $K$} a
+pair $(s_1+m,\;s_2+m^2)$ where $(s_1,s_2)$ are the two moments of a finite family of positive integers,
+$s_2\le K$, $m\ge1$ is an integer and $s_2+m^2>K$.
+
+\begin{lemma}\label{lem:windows}
+Let $\delta$ be as in Lemma~\ref{lem:local} for $X=\{0,\dots,N-1\}$, and let $K$ be such that
+$\Phi_{N,\delta}>0$ at every escape state for $K$. If $k_2(N)\le K$, then $k_2(x)\le K$ for all $N\le x\le q-1$,
+and
+\[
+\sum_{0<a<q}w(a)^2\min(a,\,N,\,q-a)\le K\,(q-N).
+\]
+\end{lemma}
+\begin{proof}
+Induction on $x$: if $k_2(x)\le K$, the values remaining in the window have moments $(s_1,s_2)$ with $s_2\le K$,
+and $(k_1(x+1),k_2(x+1))=(s_1+m,s_2+m^2)$. If $s_2+m^2>K$ this is an escape state, which contradicts
+Lemma~\ref{lem:local}. For the sum, $a$ belongs to exactly $\min(a,N,q-a)$ of the windows.
+\end{proof}
+
+\begin{lemma}\label{lem:constants}
+\emph{(a)} For $N=33$, $\delta=0$, every escape state for $K=5$ has $\Phi>0$.
+\emph{(b)} For $N=58$, $\delta=2$, every escape state for $K=7$ has $\Phi>0$.
+\end{lemma}
+\begin{proof}
+For $m\ge5$: by \eqref{eq:Phi}, dropping the last term and $-4k_1^2$, it suffices that
+$N(k_2-4)>2k_1^2+4k_1+4+2\delta k_1(1+2k_1/k_2)$; since $k_1\le K+m$ and $k_2\ge m^2$ this follows from
+$N(m^2-4)>2(K+m)^2+4(K+m)+4+2\delta(K+m)(1+2(K+m)/m^2)$, which holds for $m=5$ and whose two sides differ by an
+increasing function of $m\ge5$. For $m\le4$ the escape states are finitely many ($24$ in case (a), $34$ in
+case (b)) and $\Phi$ is evaluated exactly; its smallest values for $m=1,2,3,4$ are $324$, $5460$, $40320$,
+$184320$ in case (a), the smallest of all being at $(k_1,k_2)=(6,6)$, and $5952$, $43056$, $125361$, $579328$
+in case (b), the smallest of all being at $(8,8)$.
+\end{proof}
+
+\section{Proof of Theorem \ref{thm:main}}\label{sec:proof}
+
+Let $\tau_0=203/200$, $l_0=\log\tau_0=0.0148886\ldots$ We prove $\tau>\tau_0$.
+
+\emph{Case $D_2\le29$.} Then $q\le127$ by Lemma~\ref{lem:triangles} and the remark after it. By
+Lemma~\ref{lem:cosh} we have $ql\ge2\operatorname{arccosh}(3/2)=1.9248\ldots$, so $l\ge0.01515>l_0$.
+
+\emph{Case $D_2\ge30$.} Suppose $\tau\le\tau_0$. Since $D_2\le D_1^2$ we have $D_1\ge6$, so by
+Lemma~\ref{lem:cosh}, $\tau^{-q}\le(3+\sqrt8)^{-2}<0.0295$ and $q\ge2\operatorname{arccosh}(3)/l_0>236$; by
+Lemma~\ref{lem:triangles}, $q<4D_2+11.4$. By Lemma~\ref{lem:cosh}(a),
+\begin{equation}\label{eq:budget}
+\sum_{0<a<q}w(a)\,\tau_0^{-a}\le\sum_{0<a<q}w(a)\,\tau^{-a}<1.0295 .
+\end{equation}
+Let $a_1$ be the smallest $a\ge1$ with $w(a)>0$.
+
+If $a_1>33$, take $N=33$: the set $X$ has no internal weight ($\delta=0$) and the first window $[1,33]$ is empty.
+By Lemmas \ref{lem:windows} and \ref{lem:constants}(a), and because $w$ vanishes on $[1,33]$ and on
+$[q-33,q-1]$, we get $33\,D_2\le5(q-33)$. Hence $q<4D_2+11.4\le\frac{20}{33}q-8.6$, which is absurd.
+
+If $a_1\le33$: since $2\tau_0^{-33}=1.2236\ldots>1.0295$, \eqref{eq:budget} gives $w(a_1)=1$, and the next
+element $a_2>a_1$ of the support satisfies $\tau_0^{-a_2}<1.0295-\tau_0^{-33}=0.4177$, so $a_2\ge59$. Take
+$N=58$: the only differences of elements of $X$ in the support of $w$ are $\pm a_1$, so $\delta=2$ is allowed,
+and the first window $[1,58]$ contains only $a_1$, so $k_2(58)=1$. By Lemmas \ref{lem:windows} and
+\ref{lem:constants}(b), leaving out $a_1$ and $q-a_1$ in the sum, $58\,(D_2-2)\le7(q-58)$. Hence
+$q<4D_2+11.4\le\frac{28}{58}q-8.6$, which is absurd.
+
+So $\tau>203/200$. By Proposition~\ref{prop:converse}, proved in the next section, $\tau$ is produced by a pair
+$(P,2)$; by \cite[Theorem~2]{SalemExp3} it does not lie in $[203/200,9/8)$, and if it lies in $[9/8,13/10]$ it is
+one of $41$ numbers of which $\lam$ is the smallest. \qed
+
+\section{Proof of Proposition \ref{prop:converse}}\label{sec:converse}
+
+Here $\psi$ has arbitrary signs. We use the notation of \cite[Section~2]{SalemLattices}: for $\zeta\in\T$,
+$P_\zeta(x)=(\zeta+x)/(\zeta-x)$; for $a=1/\tau\in(0,1)$, $e_a=-\frac\tau2(P_a+P_{1/a})$; $\PP$ is the class of the
+functions $F=2\rho\,e_a+\sum_{\zeta\in Z}m_\zeta P_\zeta$ with $\rho>0$, $m_\zeta=m_{\bar\zeta}>0$, $Z\subset\T$
+finite, and $F-\frac12\in x\Z[[x]]$; $w(F)=1-F'(0)$. By \cite[Lemma~13]{SalemLevel}, every $F\in\PP$ is
+$F_{P,m}=\frac12-x^mP/S_m$ for exactly one pair $(P,m)$, this pair produces the pole $\tau$ of $F$, and $w(F)=1$
+if and only if $m\ge2$.
+
+\emph{Step 1.} Let $M=\Z^{\Z/q}$ with basis $(\alpha_x)$ and the bilinear form
+$\ip{\alpha_x}{\alpha_y}=\psi(x-y)$, $\psi(0)=2$; let $V\alpha_x=\alpha_{x+1}$, let $s$ be the reflection in
+$v_0=\alpha_0$ and $U=sV$. Then $\det(z-U)=\Psi$ \cite[Lemma~15]{SalemLattices}. For any isometry $V$ and any
+vector $v_0$ of norm $2$, the sequences $\varphi(n)=\ip{v_0}{U^nv_0}$ and $\psi(n)=\ip{v_0}{V^nv_0}$ satisfy
+\[
+\Bigl(1+\sum_{n\ge1}\varphi(n)x^n\Bigr)\Bigl(1+\sum_{n\ge1}\psi(n)x^n\Bigr)=1 :
+\]
+by induction $U^nv_0=V^nv_0-\sum_{j=1}^nc_jV^{n-j}v_0$ with $c_n=\psi(n)-\sum_{j<n}c_j\psi(n-j)$, and
+$\varphi(n)=c_n-2c_n=-c_n$. Here $1+\sum\psi(n)x^n=\Psi(x)/(1-x^q)$. So $H:=(1-x^q)/\Psi=1+\sum_{n\ge1}\varphi(n)x^n$
+has integer coefficients.
+
+\emph{Step 2.} The form on $M\otimes\R$ has the eigenvalues $\Psi(\omega)\ge0$ ($\omega^q=1$, $\omega\ne1$) and
+$\Psi(1)<0$; modulo its radical it has signature $(r-1,1)$. The isometry induced by $U$ has the eigenvalue
+$\tau>1$, so it has two isotropic eigenvectors, for $\tau$ and $\tau^{-1}$, spanning a hyperbolic plane, and
+it acts as an orthogonal transformation on the orthogonal complement, which is positive definite. Hence
+\[
+\varphi(n)=A(\tau^n+\tau^{-n})+\sum_{\zeta\in Z'}c_\zeta\zeta^n,\qquad c_\zeta=c_{\bar\zeta}>0,\quad
+2A+\sum c_\zeta=2,
+\]
+with $Z'\subset\T$ finite, and $1\notin Z'$ because $\Psi(1)\ne0$. Near $x_0=1/\tau$ we have $H\sim A/(1-\tau x)$,
+so $A=-\tau(1-x_0^q)/\Psi'(x_0)$; since $\Psi(0)>0>\Psi(1)$ and $x_0$ is the only root of $\Psi$ in $(0,1)$,
+a simple one, $\Psi'(x_0)<0$ and $A>0$.
+
+\emph{Step 3.} Let $F=\frac12+x(1-x-H)/(1-x)^2=\frac12+\sum_{n\ge1}r_nx^n$. Then $r_n\in\Z$, $r_1=0$, and with
+$r_0=1$ one has $r_{n+1}-2r_n+r_{n-1}=-\varphi(n)$ for $n\ge1$. Put $\rho=A/(2(\tau-1)^2)$,
+$m_\zeta=c_\zeta/(2|1-\zeta|^2)$ and $\tilde F=2\rho e_a+\sum_{Z'}m_\zeta P_\zeta+cP_1$, with $c$ such that
+$\tilde F(0)=\frac12$. The coefficients of $\tilde F$ are
+$\tilde r_n=2\sum m_\zeta\zeta^n+2c-2\rho\tau(\tau^n+\tau^{-n})$ for $n\ge1$, and this formula gives $1$ for
+$n=0$; it is even in $n$ and its second differences are $-\varphi(n)$ for all $n\ge0$. For $n=0$ this reads
+$2(\tilde r_0-\tilde r_1)=\varphi(0)=2$, so $\tilde r_1=0$. Hence $\tilde r_n=r_n$ for all $n$ and $\tilde F=F$.
+At $x=1$ we have $H=(1-x)h$ with $h(1)=q/\Psi(1)$, so $F\sim(1-h(1))\,x/(1-x)$ and
+$c=\frac12(1-q/\Psi(1))=\frac12+q/(2|\Psi(1)|)>0$.
+
+\emph{Step 4.} So $F\in\PP$ and $w(F)=1$: $F=F_{P,m}$ for a unique pair, which produces $\tau$, and $m\ge2$.
+Since $1$ is a pole of $F$, $S_m(1)=0$ and $\eps=-1$. With $g=-\eps x^mP/P^*$ one has $F_{P,m}=(1+g)/(2(1-g))$
+\cite[Section~2]{SalemLattices}, so
+\[
+x^m\frac{P}{P^*}=g=\frac{2F-1}{2F+1}=\frac{x(1-x-H)}{1-x-xH}
+=\frac{x\bigl[(1-x)\Psi-(1-x^q)\bigr]}{(1-x)\Psi-x(1-x^q)}=-\,x^2\,\frac{Q(x)}{Q^*(x)} ,
+\]
+by a direct computation of the two polynomials. As $P$ and $P^*$ are coprime and $P(0)\ne0$, this gives
+$Q=\pm x^{m-2}CP$ with $C=\gcd(Q,Q^*)$, and $m=2$ if and only if $Q(0)=1-\psi(1)\ne0$. Finally
+$(z-1)S_{m-1}\Psi=S_m(z^q-1)$ is \cite[Proposition~9(a)]{SalemLattices} together with $H=(1-x^q)/\Psi$. \qed
+
+\section{The borderline case: proof of Theorem \ref{thm:B}}\label{sec:B}
+
+Let $(P,2)$ produce $\tau$. By \cite[Theorem~7]{SalemLattices} there are an even lattice $\Lambda$ of signature
+$(r-1,1)$, an isometry $U$ with spectral radius $\tau$ and a vector $v_0$ of norm $2$ whose images $U^nv_0$
+generate $\Lambda$. Let $s_0$ be the reflection in $v_0$, $V=s_0U$, $\alpha_n=V^nv_0$ $(n\in\Z)$ and
+$\psi(n)=\ip{\alpha_0}{\alpha_n}=\psi(-n)$. By \cite[Lemma~12]{SalemLattices} there is $f\in\Lambda\otimes\Q$ with
+$Vf=f$, $\ip f{v_0}=-1$ and $\ip ff=1-2c$, where $c$ is the mass at $1$, and \eqref{eq:psiseries} holds.
+
+Assume $c=\frac12$ and $w(n):=-\psi(n)\ge0$ for $n\ge1$.
+
+\emph{(1) Budget.} Since $c=1/(2(2-m_c))=\frac12$, the critical exponent is $m_c=1$ and the pair $(P,1)$ is
+flat and critical \cite[Lemma~2 and the remark after Lemma~12]{SalemLattices}: all the roots of $S_1$ lie on
+$\T$. So the series \eqref{eq:psiseries} converges in the open unit disc, and its sum vanishes at $1/\tau$
+because $S_2(1/\tau)=0$. Hence $\sum_{n\ge1}w(n)\tau^{-n}=1$.
+
+\emph{(2) Positivity.} A finite combination $\sum a_n\alpha_n$ with $\sum a_n=0$ is orthogonal to $f$. Since
+$\ip ff=0$ and $\Lambda\otimes\R$ has only one negative direction, the form is positive semidefinite on
+$f^\perp$. So \eqref{eq:Qpos} holds for the finitely supported functions on $\Z$, and Lemmas \ref{lem:local},
+\ref{lem:windows} (with windows $[x-N+1,x]$ for all $x\ge N$, and without the last inequality) and
+\ref{lem:constants} hold with the same proofs.
+
+\emph{(3) The sequence $w$ is unbounded.} Otherwise the vectors $\alpha_n-\alpha_0\in f^\perp\cap\Lambda$ have
+bounded norm $4+2w(n)$; modulo $f$ they lie in a positive definite lattice, so they take finitely many values
+modulo $\Q f$; and $\alpha_n$ is determined by the class of $\alpha_n-\alpha_0$, because its norm is $2$ and
+$\ip f{\alpha_0}\ne0$. So $\alpha_N=\alpha_0$ for some $N\ge1$. Then $V^N$ commutes with $s_0$, hence with $U$,
+and fixes $v_0$; so it fixes all $U^nv_0$ and $V^N=1$. But then every vector fixed by $V$ is a multiple of
+$\sigma=\sum_{0\le x<N}\alpha_x$, so $f=t\sigma$ with $\ip\sigma{\alpha_0}\ne0$, and
+$\ip\sigma\sigma=N\ip\sigma{\alpha_0}\ne0$, which contradicts $\ip ff=0$.
+
+\emph{(4)} Suppose $\tau\le\tau_0=203/200$. By (1), $\sum_{n\ge1}w(n)\tau_0^{-n}\le1$. Let $a_1$ be the smallest
+$n\ge1$ with $w(n)>0$. If $a_1>33$, Lemmas \ref{lem:windows} and \ref{lem:constants}(a) give $w(n)^2\le5$ for all
+$n\ge1$. If $a_1\le33$ then $w(a_1)=1$ and the next element $a_2$ of the support has
+$\tau_0^{-a_2}\le1-\tau_0^{-33}<0.389$, so $a_2\ge64$; Lemmas \ref{lem:windows} and \ref{lem:constants}(b) with
+$N=58$, $\delta=2$ give $w(n)^2\le7$ for all $n\ge1$. Both contradict (3). So $\tau>203/200$, and $\tau\ge\lam$ by
+\cite[Theorem~2]{SalemExp3}. \qed
+
+Corollary \ref{cor:pairs} follows from Theorems \ref{thm:main} and \ref{thm:B} and
+\cite[Theorem~13]{SalemLattices}.
+
+\section{Verification}\label{sec:verification}
+
+The programs are short, use exact integer or rational arithmetic where a sign is decided, and are in the
+repository named below.
+\begin{itemize}
+\item Lemma~\ref{lem:triangles} (with the term $T$), Lemma~\ref{lem:cosh}(b) and Lemma~\ref{lem:local} for every
+interval $X$ and every $x\notin X$: checked on the $275$ polynomials without positive coefficient among the $440$
+of \cite{SalemLattices} (weights up to $10$) and on the $393$ polynomials of \cite[Theorem~17]{SalemLattices}:
+$264\,762$ instances of Lemma~\ref{lem:local}, no failure. A second program checks the two inequalities of the
+proof of Lemma~\ref{lem:local} directly from the definition of $\mathcal Q$, for random sets $X$.
+\item Lemma~\ref{lem:constants} and the numerical constants of Section~\ref{sec:proof}: exact arithmetic. The
+proof works for $\tau_0=203/200$ with first window length $28$ to $38$ ($33$ was chosen); it does not reach
+$\tau_0=1.018$.
+\item Theorem~\ref{thm:main}, independently of its proof: all functions $w$ satisfying \eqref{eq:pos} were listed
+for weights $\le1$ and $q\le34$ ($3039$ functions), weights $\le2$ and $q\le26$ ($22\,538$), weights $\le4$ and
+$q\le20$ ($159\,442$). None has a root below $\lam$. Lehmer's number occurs for five functions with weights $0,1$:
+$(q;\,\text{support up to }q/2)=(12;5,6)$, $(18;5,7)$, $(24;7,8,11)$, $(28;5,11,13,14)$, $(29;6,11,13,14)$.
+\item Proposition~\ref{prop:converse}: for the $440+393$ polynomials, $P=Q/\gcd(Q,Q^*)$ is a Pisot polynomial,
+$m=2$, and $(z-1)S_1\Psi=S_2(z^q-1)$ holds exactly.
+\item Theorem~\ref{thm:B}: for the $66$ pairs concerned, the positivity on the vectors of sum $0$, the budget
+identity, Lemma~\ref{lem:local} ($7\,381\,740$ instances) and the growth of $w$.
+\item \emph{Lean.} The arithmetic steps of the proof are also checked in Lean~4 with Mathlib, in the file
+\texttt{SalemLean/Unsigned.lean} of \url{https://github.com/elezior/salem-lean}: the identity and the two
+inequalities of Lemma~\ref{lem:triangles}, the last step of Lemma~\ref{lem:local}, formula \eqref{eq:Phi},
+Lemma~\ref{lem:constants} (for $m\le4$ by evaluation on a box which contains the escape states, for $m\ge5$ by
+the inequality above), the constants of Sections \ref{sec:proof} and \ref{sec:B} and the two final
+contradictions. Theorem~\ref{thm:main} itself is stated there as a definition; its proof is not formalized as a
+whole.
+\end{itemize}
+
+\section{Remarks}\label{sec:remarks}
+
+\begin{remark}
+For $D_2\le29$ the proof gives $\tau\ge1.0152$ and for $D_2\ge30$ it gives $\tau>1.015$; the true bound $\lam$
+comes from \cite{SalemExp3}. A proof of $\tau\ge\lam$ along the present lines would need sharper forms of the
+three inequalities.
+\end{remark}
+
+\begin{remark}[positive coefficients]\label{rem:mixed}
+When some $\psi(i)=1$, none of the three facts survives as it stands: $\sum\lambda_k^3$ can be negative, the
+identity of Lemma~\ref{lem:cosh}(a) has terms of both signs, and $q$ is not bounded in terms of the number of
+non-zero coefficients (for instance $\psi=1$ on the multiples of $6$ and $-1$ on $6j\pm1$, with $q=6h$). A
+coefficient $\psi(x-y)=1$ means that $\alpha_x-\alpha_y$ is a root orthogonal to the vector fixed by $V$; these
+roots generate a finite reflection group $W'$, normalised by $V$. Taking in each orbit of $W'$ the root
+$\alpha_x$ in a fixed closed chamber one obtains, with the simple roots of $W'$, a system of roots with pairwise
+non-positive products, and $U$ becomes $s_0w\sigma$ with $w\in W'$ and $\sigma$ a symmetry of this system. If
+$\sigma$ has order $d$ and the products are at least $-2$, then $U^d$ lies in a Coxeter group acting by its
+geometric representation and McMullen's theorem \cite{McMullen} gives $\tau^d\ge\lam$; with \cite{SalemExp3},
+$\tau\ge\lam$ as soon as $d\le10$. For the $165$ known pairs with a positive coefficient and mass larger than
+$\frac12$, a computation gives $d=1$ for $28$ of them (for instance Lehmer's number as the spectral radius of
+the Coxeter element of $E_{10}$, with $q=42$), $d\le10$ for $140$ and $d$ up to $42$ for the others.
+Theorem~\ref{thm:main} is the case where $W'$ is trivial and $d=q$. A common generalisation, for a twist of
+large order in the presence of $W'$, is not known to me.
+\end{remark}
+
+\begin{remark}
+When the mass at $1$ is less than $\frac12$ the vector $f$ has positive norm, the form is not semidefinite on
+$f^\perp$, and the method does not apply. None of the $10$ known pairs of this kind has $\psi(n)\le0$ for all
+$n\ge1$.
+\end{remark}
+
+\subsection*{Acknowledgements} The computations and the writing were carried out with the assistance of an AI
+system (Claude, Anthropic), under my direction; I take responsibility for the content. The work has not been
+refereed. Code and data: \url{https://github.com/elezior/salem-circulant-lehmer}; this preprint: \thisdoi.
+
+\begin{thebibliography}{9}
+\bibitem{Lehmer} D. H. Lehmer, \emph{Factorization of certain cyclotomic functions}, Ann. of Math. (2)
+\textbf{34} (1933), 461--479.
+\bibitem{MS05} J. McKee and C. Smyth, \emph{Salem numbers, Pisot numbers, Mahler measure, and graphs},
+Experiment. Math. \textbf{14} (2005), 211--229.
+\bibitem{McMullen} C. T. McMullen, \emph{Coxeter groups, Salem numbers and the Hilbert metric}, Publ. Math.
+Inst. Hautes \'Etudes Sci. \textbf{95} (2002), 151--183.
+\bibitem{Salem45} R. Salem, \emph{Power series with integral coefficients}, Duke Math. J. \textbf{12} (1945),
+153--172.
+\bibitem{SalemLevel} T. A. Salem, \emph{Salem's construction at a bounded level: limit points and the gap at
+$1$}, preprint, Zenodo (2026), doi:10.5281/zenodo.24662700.
+\bibitem{SalemExp3} T. A. Salem, \emph{Salem's construction with exponent at least three does not go below
+Lehmer's number}, preprint, Zenodo (2026), doi:10.5281/zenodo.25092717.
+\bibitem{SalemLattices} T. A. Salem, \emph{Salem's construction, root lattices and circulant polynomials},
+preprint, Zenodo (2026), doi:10.5281/zenodo.25122079.
+\end{thebibliography}
+
+\end{document}

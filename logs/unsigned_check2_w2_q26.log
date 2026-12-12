@@ -1,0 +1,39 @@
+﻿q=  2  polynomials: 0
+q=  3  polynomials: 1
+q=  4  polynomials: 5
+q=  5  polynomials: 6
+q=  6  polynomials: 20
+q=  7  polynomials: 17
+q=  8  polynomials: 60
+q=  9  polynomials: 51
+q= 10  polynomials: 121
+q= 11  polynomials: 102
+q= 12  polynomials: 311
+q= 13  polynomials: 177
+q= 14  polynomials: 399
+q= 15  polynomials: 384
+q= 16  polynomials: 831
+q= 17  polynomials: 494
+q= 18  polynomials: 1311
+q= 19  polynomials: 731
+q= 20  polynomials: 2060
+q= 21  polynomials: 1420
+q= 22  polynomials: 2035
+q= 23  polynomials: 1465
+q= 24  polynomials: 5273
+q= 25  polynomials: 2083
+q= 26  polynomials: 3181
+total 22538  below Lehmer: 0  S2 failures: 0
+(1.1762808182599174, 12, 3, (5, 6), 1)
+(1.1762808182599174, 18, 4, (5, 7), 1)
+(1.1762808182599174, 24, 6, (7, 8, 11), 1)
+(1.2000265239873915, 24, 8, (8, 9, 10, 11), 1)
+(1.2026167436886044, 16, 4, (4, 7), 1)
+(1.2026167436886044, 18, 5, (6, 7, 9), 1)
+(1.2026167436886044, 20, 6, (7, 8, 9), 1)
+(1.2026167436886044, 24, 7, (5, 9, 11, 12), 1)
+(1.2026167436886044, 24, 8, (7, 9, 11, 12), 2)
+(1.2163916611382652, 10, 3, (4, 5), 1)
+(1.2163916611382652, 14, 4, (5, 6), 1)
+(1.2163916611382652, 15, 4, (4, 6), 1)
+EXHAUSTIVE CHECK PASSED

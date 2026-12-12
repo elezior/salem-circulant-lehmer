@@ -1,0 +1,4 @@
+﻿unsigned polynomials among the 440: 275
+polynomials from the list of 393: 393
+{'n': 668, 'S2_fail': 0, 'S2b_fail': 0, 'S3_fail': 0, 'L_fail': 0, 'L_tests': 264762, 'max_ratio': 0.6428571428571429, 'min_tau': 1.1762808182599174}
+UNSIGNED CHECKS PASSED

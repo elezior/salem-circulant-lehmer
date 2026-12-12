@@ -1,0 +1,5 @@
+﻿unsigned pairs of type B: 66
+smallest eigenvalue on sum-zero vectors: -2.715003695245886e-13
+largest error in the budget identity: 1.6760814958161063e-11
+lemma tests: 7381740 failures: 0  growth failures: 0
+TYPE B CHECKS PASSED

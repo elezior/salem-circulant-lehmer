@@ -1,0 +1,3 @@
+﻿after the 440 polynomials of the known pairs: {'n': 440, 'not_pisot': 0, 'identity_fail': 0, 'm': {2: 440}, 'eps': {-1: 440}}
+after the 393 polynomials too: {'n': 833, 'not_pisot': 0, 'identity_fail': 0, 'm': {2: 833}, 'eps': {-1: 833}}
+CONVERSE CHECK PASSED
